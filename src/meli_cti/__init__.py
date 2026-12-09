@@ -1,0 +1,3 @@
+"""MELI Threat Intelligence platform."""
+
+__version__ = "0.5.0"

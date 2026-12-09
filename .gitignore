@@ -1,0 +1,11 @@
+.env
+.venv/
+frontend/node_modules/
+src/meli_cti/web/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+data/*.db
+data/*.db-shm
+data/*.db-wal

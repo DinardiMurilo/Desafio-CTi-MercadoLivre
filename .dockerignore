@@ -1,0 +1,17 @@
+.env
+.env.*
+**/.env
+**/.env.*
+.venv
+.git
+.agents
+.codex
+.aws
+__pycache__
+.pytest_cache
+.ruff_cache
+*.pyc
+data
+frontend/node_modules
+frontend/dist
+src/meli_cti/web

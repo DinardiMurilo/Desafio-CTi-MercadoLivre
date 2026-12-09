@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:${CTI_PORT:-8000}:8000"
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/meli_cti.db
+    volumes:
+      - cti-data:/app/data
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    restart: unless-stopped
+volumes:
+  cti-data:

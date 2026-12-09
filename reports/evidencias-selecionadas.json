@@ -1,0 +1,63 @@
+{
+  "sha256": "7a8fc48ce4df4448b91a1e6b66410cca6993ac072cb12860b9cfa6438b25ed8e",
+  "coleta_local_utc": "2026-12-06T23:01:15.733625+00:00",
+  "escopo": "Trechos originais selecionados do scan armazenado; avaliações de terceiros requerem validação",
+  "evidencias": [
+    {
+      "id": "E076",
+      "statement": "VirusTotal aggregated sandbox behavior command_executions: [\"C:\\\\Windows\\\\system32\\\\rundll32.exe\\\" C:\\\\Windows\\\\system32\\\\shell32.dll,OpenAs_RunDLL C:\\\\Users\\\\A4148~1.MON\\\\AppData\\\\Local\\\\Temp\\\\c49055fae76f6ce6c7735cb942e6c040\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\c49055fae76f6ce6c7735cb942e6c040\", \"C:\\\\Program Files (x86)\\\\Adobe\\\\Reader 11.0\\\\Reader\\\\AcroRd32.exe\\\" \\\"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\c49055fae76f6ce6c7735cb942e6c040\", \"sh -c killall Terminal\", \"killall Terminal\", \"sh -c launchctl load ~/Library/LaunchAgents/com.root.gfskjsnghdjsvuxj.plist\", \"launchctl load /Users/bruno/Library/LaunchAgents/com.root.gfskjsnghdjsvuxj.plist\", \"xpcproxy com.apple.PerfPowerServices\", \"/usr/libexec/PerfPowerServices\"]. Third-party observation.",
+      "source": "virustotal",
+      "evidence_type": "third_party_assessment",
+      "confidence": "medium",
+      "observed_at": "2026-12-06T23:01:05.095453Z"
+    },
+    {
+      "id": "E078",
+      "statement": "VirusTotal aggregated sandbox behavior files_written: [\"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Explorer\\\\thumbcache_32.db\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Explorer\\\\thumbcache_idx.db\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Explorer\\\\thumbcache_96.db\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Explorer\\\\thumbcache_256.db\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Explorer\\\\thumbcache_1024.db\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\Explorer\\\\thumbcache_sr.db\", \"\\\\Sessions\\\\1\\\\BaseNamedObjects\", \"C:\\\\Users\\\\user\\\\AppData\\\\LocalLow\\\\Adobe\\\\Acrobat\\\\11.0\\\\ReaderMessages\", \"C:\\\\Users\\\\user\\\\AppData\\\\Roaming\\\\Adobe\\\\Acrobat\\\\11.0\\\\Security\\\\services_rdr.dat\", \"C:\\\\Users\\\\user\\\\AppData\\\\Roaming\\\\Adobe\\\\Acrobat\\\\11.0\\\\Security\\\\services_rdri.dat\", \"C:\\\\Users\\\\user\\\\AppData\\\\Roaming\\\\Adobe\\\\Acrobat\\\\11.0\\\\Security\\\\services_rdrk.dat\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Adobe\\\\Acrobat\\\\11.0\\\\AdobeFnt14.lst.560\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Adobe\\\\Acrobat\\\\11.0\\\\AdobeSysFnt11.lst\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Adobe\\\\Acrobat\\\\11.0\\\\SharedDataEvents\", \"C:\\\\Users\\\\user\\\\AppData\\\\LocalLow\\\\Adobe\\\\Acrobat\\\\11.0\\\\ReaderMessages-journal\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Adobe\\\\Acrobat\\\\11.0\\\\UserCache.bin\", \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\A9R17E8.tmp\", \"/private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL\", \"/private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL-shm\", \"/private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL-wal\", \"/private/var/db/powerlog/Library/PerfPowerTelemetry/CleanEnergy/CurrentCleanEnergyDB.CESQL-shm\", \"/private/var/db/powerlog/Library/PerfPowerTelemetry/ExtendedPersistence/CurrentLog.EPSQL-shm\", \"/private/var/db/powerlog/Library/PerfPowerTelemetry/ExtendedPersistence/CurrentLog.EPSQL-wal\", \"/private/var/root/Library/LaunchAgents/com.root.gfskjsnghdjsvuxj.plist\", \"/private/var/root/Library/gfskjsnghdjsvuxj\"]. Third-party observation.",
+      "source": "virustotal",
+      "evidence_type": "third_party_assessment",
+      "confidence": "medium",
+      "observed_at": "2026-12-06T23:01:05.095453Z"
+    },
+    {
+      "id": "E079",
+      "statement": "VirusTotal aggregated sandbox behavior processes_created: [\"/Users/bruno/Desktop/apps.bin.1\", \"/Users/bruno/Desktop/apps.bin.1 -\", \"/usr/bin/killall killall Terminal\", \"/bin/launchctl launchctl load /Users/bruno/Library/LaunchAgents/com.root.gfskjsnghdjsvuxj.plist\", \"/usr/libexec/PerfPowerServices\"]. Third-party observation.",
+      "source": "virustotal",
+      "evidence_type": "third_party_assessment",
+      "confidence": "medium",
+      "observed_at": "2026-12-06T23:01:05.095453Z"
+    },
+    {
+      "id": "E084",
+      "statement": "Source returned metadata for SHA-256 7a8fc48ce4df4448b91a1e6b66410cca6993ac072cb12860b9cfa6438b25ed8e.",
+      "source": "virustotal",
+      "evidence_type": "confirmed_fact",
+      "confidence": "high",
+      "observed_at": "2026-12-06T23:01:05.095453Z"
+    },
+    {
+      "id": "E085",
+      "statement": "Source reported 27 third-party detection label(s): ['DR/OSX.Agent.BAT', 'Detected', 'Dropper.DR/OSX.Agent.BAT', 'HEUR:Trojan-Dropper.OSX.Agent.v', 'Mac.DownLoader.42', 'MacOS:Agent-BAT [Drp]', 'Malicious (score: 99)', 'OSX.Trojan.Gen', 'OSX/Agent.FO!tr.pws', 'OSX/Agent.br', 'OSX/PSW.Agent.FO trojan', 'OSX/Phebot-A', 'Osx.Trojan-Dropper.Agent.Xtjl', 'RiskWare:MacOS/Agent.EI', 'Trojan ( 0040f5c91 )', 'Trojan-Spy.OSX.Phexia', 'Trojan.MAC.Stealer.130', 'Trojan.MAC.Stealer.130 (B)', 'Trojan.MAC.Stealer.130 [many]', 'Trojan.Malware.568279691.susgen', 'Trojan.OSX.Agent', 'Trojan.OSX.Stealer.b!c', 'Trojan:MacOS/SuspOsaDownload.B', 'TrojanDownloader/OSX.Agent.g', 'Win32.Troj.Undef.a', 'macho.trojan.generic', 'ti!7A8FC48CE4DF'].",
+      "source": "virustotal",
+      "evidence_type": "third_party_assessment",
+      "confidence": "medium",
+      "observed_at": "2026-11-16T16:58:48Z"
+    },
+    {
+      "id": "E086",
+      "statement": "Source reported antivirus detection statistics; these are reputation signals, not behavioral proof.",
+      "source": "virustotal",
+      "evidence_type": "third_party_assessment",
+      "confidence": "medium",
+      "observed_at": "2026-11-16T16:58:48Z"
+    },
+    {
+      "id": "E108",
+      "statement": "Source returned metadata for SHA-256 7a8fc48ce4df4448b91a1e6b66410cca6993ac072cb12860b9cfa6438b25ed8e.",
+      "source": "malwarebazaar",
+      "evidence_type": "confirmed_fact",
+      "confidence": "high",
+      "observed_at": "2026-12-06T23:01:04.494848Z"
+    }
+  ]
+}
