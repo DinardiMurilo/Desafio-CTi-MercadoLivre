@@ -79,7 +79,9 @@ def _default_application(settings: Settings, database: Database) -> AnalysisAppl
         ),
     ]
     if settings.triage_api_key:
-        clients.append(TriageClient(settings.triage_api_key, settings.triage_base_url, settings.timeout_seconds))
+        clients.append(
+            TriageClient(settings.triage_api_key, settings.triage_base_url, settings.timeout_seconds)
+        )
     return AnalysisApplication(
         database,
         tuple(clients),

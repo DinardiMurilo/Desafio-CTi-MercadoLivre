@@ -3,13 +3,15 @@ from __future__ import annotations
 import asyncio
 
 import httpx
+import pytest
+from fastapi.testclient import TestClient
 
 from meli_cti.clients.triage import TriageClient
 from meli_cti.normalization import normalize_investigation
 from meli_cti.models import HashInvestigation
 from meli_cti.config import Settings
 from meli_cti.database import Database
-from meli_cti.main import _default_application
+from meli_cti.main import create_app
 
 HASH = "7a8fc48ce4df4448b91a1e6b66410cca6993ac072cb12860b9cfa6438b25ed8e"
 
@@ -75,17 +77,18 @@ def test_triage_rejects_unrelated_overview_and_returns_not_found():
     assert _run(scenario()).status == "not_found"
 
 
-def test_triage_is_optional_and_keeps_existing_sources(tmp_path, monkeypatch):
-    for variable in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
-        monkeypatch.delenv(variable, raising=False)
-    common = dict(vt_api_key=None, malwarebazaar_auth_key=None,
-                  openai_api_key=None, genai_model=None)
-    without = _default_application(Settings(**common), Database(tmp_path / "first.db"))
-    with_key = _default_application(Settings(**common, triage_api_key="test-key"),
-                                    Database(tmp_path / "second.db"))
-    try:
-        assert [item.source for item in without._hash_clients] == ["virustotal", "malwarebazaar"]
-        assert [item.source for item in with_key._hash_clients] == ["virustotal", "malwarebazaar", "triage"]
-    finally:
-        _run(without.close())
-        _run(with_key.close())
+@pytest.mark.parametrize("triage_key", ["", "test-key"])
+def test_api_starts_with_or_without_triage_key(tmp_path, monkeypatch, triage_key):
+    monkeypatch.setattr(Settings, "from_env", classmethod(lambda cls: cls(
+        vt_api_key=None, malwarebazaar_auth_key=None, openai_api_key=None,
+        genai_model=None, triage_api_key=triage_key or None,
+    )))
+    app = create_app(Database(tmp_path / "cti.db"))
+    expected_sources = ["virustotal", "malwarebazaar"]
+    if triage_key:
+        expected_sources.append("triage")
+
+    with TestClient(app) as client:
+        assert client.get("/health").json() == {"status": "ok", "database": "ok"}
+        configured = app.state.analysis_application._hash_clients
+        assert [source.source for source in configured] == expected_sources

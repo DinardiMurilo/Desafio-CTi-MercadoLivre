@@ -79,12 +79,14 @@ def test_failed_source_is_explicit_in_report():
         sources=[
             SourceResult(source="virustotal", status="error", error_code="rate_limit"),
             SourceResult(source="malwarebazaar", status="ok", facts=FileFacts(sha256=HASH)),
+            SourceResult(source="triage", status="error", error_code="access_denied"),
         ],
     )
     normalized = normalize_investigation(investigation)
     report = build_report(normalized, analyze(normalized))
 
-    assert report.source_failures == {"virustotal": "rate_limit"}
+    assert report.source_failures == {"virustotal": "rate_limit", "triage": "access_denied"}
+    assert report.sources_consulted == ["malwarebazaar", "triage", "virustotal"]
     assert report.confidence == "low"
 
 

@@ -89,7 +89,7 @@ def build_report(
             "Distinguir fatos confirmados, avaliações de terceiros e hipóteses analíticas.",
             "Aplicar confiança conservadora e documentar lacunas de inteligência.",
         ],
-        sources_consulted=normalized.sources_ok,
+        sources_consulted=sorted({*normalized.sources_ok, *normalized.sources_failed}),
         source_failures=normalized.sources_failed,
         source_warnings=normalized.source_warnings,
         evidence_ledger=normalized.evidence,

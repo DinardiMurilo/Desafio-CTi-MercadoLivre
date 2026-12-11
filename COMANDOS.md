@@ -13,7 +13,7 @@ notepad .env
 
 Defina `VT_API_KEY`, `MALWAREBAZAAR_AUTH_KEY`, `GENAI_PROVIDER`, a chave do provedor escolhido (`GOOGLE_API_KEY` ou `OPENAI_API_KEY`) e `GENAI_MODEL` com um identificador aceito pela sua conta. Não publique `.env`. Os exemplos de configuração estão em `.env.example`.
 
-Para enriquecer a coleta com análises existentes no [tria.ge](https://tria.ge/account/apikeys), defina também `TRIAGE_API_KEY` no `.env`. A integração é opcional; `TRIAGE_BASE_URL` já aponta para `https://tria.ge/api/v0/`. Após alterar o `.env` no Docker, recrie a API com `docker compose up --build -d --force-recreate api`. A chave deve ficar apenas no ambiente local.
+Para habilitar o tria.ge, defina `TRIAGE_API_KEY` no `.env` com a chave da sua conta [tria.ge](https://tria.ge/account/apikeys). A chave é opcional para iniciar a aplicação e necessária para autenticar consultas ao tria.ge. `TRIAGE_BASE_URL` já aponta para `https://tria.ge/api/v0/`. Após alterar o `.env` no Docker, recrie a API com `docker compose up --build -d --force-recreate api`. A chave deve ficar apenas no ambiente local.
 
 ## Rodar com Docker
 
@@ -81,7 +81,7 @@ $body = @{ sha256 = $sha; force = $false } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/analyze -ContentType 'application/json' -Body $body
 ```
 
-Para incluir tria.ge em uma análise já salva, marque **Atualizar fontes e repetir análise** no painel ou repita o `POST` com `force = $true`. O cliente procura o SHA-256, confirma a correspondência exata e lê o resumo de uma análise existente. Se a chave não estiver configurada ou a conta não tiver acesso à busca ou ao relatório, confira as falhas da fonte no resultado e nos logs. Os demais provedores continuam independentes. Rótulos de família e assinaturas são pistas com proveniência; endpoints de rede associados ao sandbox não confirmam C2 nem justificam bloqueio por si só.
+Para refazer a coleta de uma análise já salva, marque **Atualizar fontes e repetir análise** no painel ou repita o `POST` com `force = $true`. O cliente tria.ge procura o SHA-256, confirma a correspondência exata e lê o resumo de uma análise existente. Se a conta não tiver acesso à busca ou ao relatório, a falha do tria.ge aparece no resultado e nos logs, com relatório parcial se outras fontes responderem. Rótulos de família e assinaturas são pistas com proveniência; endpoints de rede associados ao sandbox não confirmam C2 nem justificam bloqueio por si só.
 
 Os dois HTMLs revisados do caso continuam disponíveis mesmo com o banco vazio:
 

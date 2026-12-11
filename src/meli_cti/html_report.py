@@ -143,7 +143,7 @@ a{{color:var(--accent)}}button{{background:var(--accent);color:white;border:0;bo
 <section><h2>Quem é a ameaça e o que quer?</h2><p><strong>Operador:</strong> não atribuído por esta triagem.</p>
 <p><strong>Família sugerida:</strong> {family} (confiança: {e(report.classification.confidence)}). {e(report.classification.rationale)}</p>
 <p><strong>Objetivo específico:</strong> não demonstrado pelos metadados desta amostra. Setor, local, vítimas e campanha não foram identificados por esta triagem.</p></section>
-<section><h2>O que foi encontrado</h2><ul>{findings}</ul><p class="muted">Fontes com retorno: {e(', '.join(report.sources_consulted) or 'nenhuma')}.</p></section>
+<section><h2>O que foi encontrado</h2><ul>{findings}</ul><p class="muted">Fontes consultadas: {e(', '.join(report.sources_consulted) or 'nenhuma')}. Falhas: {e(json.dumps(report.source_failures, ensure_ascii=False))}.</p></section>
 <section><h2>Decisão e limites</h2><ul>{recommendations}</ul><h2>Limitações</h2><ul>{limitations}</ul></section>
 <p class="muted">Resumo automático do scan salvo. Requer revisão humana; rótulos de terceiros não comprovam autoria, comportamento ou C2.</p>
 </main></body></html>"""

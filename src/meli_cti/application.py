@@ -63,7 +63,12 @@ class AnalysisApplication:
         if not force:
             cached = self.database.get_latest(normalized_hash)
             if cached and cached.status in {"complete", "partial"}:
-                return self._cached_result(cached)
+                triage_enabled = any(client.source == "triage" for client in self._hash_clients)
+                triage_attempted = (
+                    "triage" in cached.report.sources_consulted or "triage" in cached.report.source_failures
+                )
+                if not triage_enabled or triage_attempted:
+                    return self._cached_result(cached)
 
         try:
             llm = self._llm_factory()

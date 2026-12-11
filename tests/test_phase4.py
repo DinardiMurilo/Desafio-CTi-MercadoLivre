@@ -87,7 +87,8 @@ def test_history_latest_cache_and_indicator_filters(tmp_path):
 def test_application_returns_cache_without_calling_sources_or_llm(tmp_path):
     database = Database(tmp_path / "cti.db")
     database.initialize()
-    scan_id = database.save_report(_report(), "complete")
+    report = _report()
+    scan_id = database.save_report(report, "complete")
 
     def forbidden_llm():
         raise AssertionError("LLM must not be created for a cache hit")
@@ -103,6 +104,24 @@ def test_application_returns_cache_without_calling_sources_or_llm(tmp_path):
 
     assert result.cached is True
     assert result.scan_id == scan_id
+
+
+def test_pre_triage_cache_is_refreshed_instead_of_returned(tmp_path):
+    database = Database(tmp_path / "cti.db")
+    database.initialize()
+    database.save_report(_report(), "complete")
+
+    triage = SimpleNamespace(source="triage")
+    application = AnalysisApplication(database, (triage,), lambda: create_llm("openai", None, "test-model"))
+    coroutine = application.analyze(HASH)
+    try:
+        with pytest.raises(AnalysisUnavailable) as caught:
+            coroutine.send(None)
+    finally:
+        coroutine.close()
+
+    assert caught.value.code == "ai_configuration"
+    assert len(database.list_history()) == 1
 
 
 def test_invalid_google_model_produces_actionable_error_before_collection(tmp_path):
